@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Second Storey | Home renovation</title>
+<meta name="description" content="This house has been waiting. Choose your rooms and see how long the work would take.">
+<meta property="og:type" content="website"><meta property="og:title" content="Second Storey | Home renovation"><meta property="og:description" content="This house has been waiting. Scroll to walk in."><meta property="og:url" content="https://temurbek2310.github.io/walk-in/renovation/"><meta property="og:image" content="https://temurbek2310.github.io/walk-in/renovation/assets/first.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f4fa3'/%3E%3Cpath d='M10 28V14a6 6 0 0 1 12 0v14z' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/first.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap">
+<link rel="stylesheet" href="walk.css">
+<style>
+:root{--bg:#f3f5f8;--ink:#1a2436;--accent:#1f4fa3;--on-accent:#ffffff;--alt:#1f4fa3;--on-alt:#ffffff;--muted:#525d70;--line:#b8c1d0;--field:#76819a;--r:4px;--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Bricolage Grotesque",system-ui,sans-serif;--dw:600;--track:-.035em}
+.rooms{margin-top:36px}.weeks{margin-top:44px;font:600 clamp(3rem,8vw,7rem)/1 var(--display);letter-spacing:-.04em}.gantt{display:grid;gap:6px;margin:28px 0 20px;min-height:260px;align-content:start}.gantt div{min-height:46px;display:flex;align-items:center;padding:4px 14px;background:#fff;color:#1a2436;font-weight:600;white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#more">Skip the walk</a>
+<header class="nav"><a class="brand" href="#top">Second Storey</a><a class="btn" href="#book">Get a site visit</a></header>
+<main id="top">
+<section class="walk" aria-label="Walk inside">
+<div class="stage"><canvas aria-hidden="true"></canvas>
+<div class="cap" data-in="0" data-out="0.15"><h1>This house has been waiting</h1><p>Scroll down the hall and watch it come back.</p><div class="cue"><svg width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 1v19M1.5 12.5 9 20l7.5-7.5"/></svg>Scroll to walk in</div></div>
+<div class="cap" data-in="0.34" data-out="0.58"><h2>Walls, floor, light</h2><p>We repair what can be saved before we replace anything.</p></div>
+<div class="cap" data-in="0.86" data-out="1"><h2>Same room. Welcome home.</h2><p>Choose your rooms and see how long the work would take.</p><a class="btn" href="#more">Plan my work</a></div>
+</div>
+</section>
+<div id="more">
+<section class="sec alt"><h2>How long will it take?</h2><p class="lead">Tick the rooms. Trades overlap where they can, so four rooms do not take four times as long.</p><div class="opts rooms"><label class="opt"><input type="checkbox" value="2" data-r="Hallway" checked><span>Hallway</span></label><label class="opt"><input type="checkbox" value="3" data-r="Living room" checked><span>Living room</span></label><label class="opt"><input type="checkbox" value="6" data-r="Kitchen"><span>Kitchen</span></label><label class="opt"><input type="checkbox" value="4" data-r="Bathroom"><span>Bathroom</span></label><label class="opt"><input type="checkbox" value="2" data-r="Bedroom"><span>Bedroom</span></label></div><div aria-live="polite"><p class="weeks num" id="weeks"></p><div class="gantt" id="gantt"></div><p class="fine">Sample durations. Replace them with yours.</p></div></section>
+</div>
+<section class="sec" id="book"><div class="split"><div><h2>Get a site visit</h2><p class="lead">We look at the house, listen, and send a written quote.</p></div>
+<form class="form" data-lead><label>Your name<input name="name" autocomplete="name" required></label><label>Email or phone<input name="contact" autocomplete="email" required></label><label>Postcode<input name="postcode" autocomplete="postal-code" required></label><label>Start<select name="start"><option>As soon as possible</option><option>In 3 months</option><option>Later this year</option></select></label><button class="btn wide">Send request</button><p class="wide" role="status"></p></form></div></section>
+</main>
+<footer class="foot"><span>Second Storey</span><span>[Street address]</span><span>[Phone number]</span><span>[Opening hours]</span><span class="demo">Design demo. This business is fictional and the film is AI-generated.</span></footer>
+<script>window.WALK={"focus":0.74,"time":[0,0.0252,0.0503,0.0772,0.1042,0.1273,0.1459,0.1634,0.1832,0.2133,0.2513,0.2842,0.3136,0.3412,0.3672,0.3916,0.4149,0.4384,0.4655,0.5042,0.5674,0.6534,0.7612,0.88,1],"formAction":""}</script>
+<script src="walk.js"></script>
+<script>{const C=[...document.querySelectorAll('.rooms input')];const show=()=>{let at=0,end=0;const rows=C.filter(c=>c.checked).map(c=>{const w=+c.value,s=at;at+=Math.max(1,Math.ceil(w/2));end=Math.max(end,s+w);return[c.dataset.r,s,w]});weeks.textContent=rows.length?end+' weeks':'Pick a room';gantt.innerHTML=rows.map(r=>{const l=Math.min(r[1]/end*100,62);return '<div style="margin-left:'+l+'%;width:max-content;min-width:'+Math.min(r[2]/end*100,100-l)+'%">'+r[0]+'</div>'}).join('')};C.forEach(c=>c.onchange=show);show();}</script>
+</body>
+</html>

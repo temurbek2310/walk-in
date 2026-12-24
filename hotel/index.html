@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hotel Marlowe | Boutique hotel</title>
+<meta name="description" content="Check in at dusk. The curtains are open. Stay as long as you like.">
+<meta property="og:type" content="website"><meta property="og:title" content="Hotel Marlowe | Boutique hotel"><meta property="og:description" content="Check in at dusk. Scroll to walk in."><meta property="og:url" content="https://temurbek2310.github.io/walk-in/hotel/"><meta property="og:image" content="https://temurbek2310.github.io/walk-in/hotel/assets/first.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e0b455'/%3E%3Cpath d='M10 28V14a6 6 0 0 1 12 0v14z' fill='%231c1606'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/first.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=Karla:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="walk.css">
+<style>
+:root{--bg:#10352a;--ink:#f3eedd;--accent:#e0b455;--on-accent:#1c1606;--alt:#5b1327;--on-alt:#fbeef0;--muted:#b3c6bb;--line:#3f6556;--field:#83a393;--r:0px;--display:Oranienbaum,system-ui,sans-serif;--body:Karla,system-ui,sans-serif;--dw:400;--track:-.02em}
+.stack{display:grid;gap:32px;margin-top:40px}.row{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}.row output{font:400 2.25rem/1 var(--display)}.total{font:400 clamp(4.5rem,11vw,9.5rem)/.9 var(--display);letter-spacing:-.03em}.fine{margin-top:24px;color:#e9c3cb}
+</style>
+</head>
+<body>
+<a class="skip" href="#more">Skip the walk</a>
+<header class="nav"><a class="brand" href="#top">Hotel Marlowe</a><a class="btn" href="#book">Request these dates</a></header>
+<main id="top">
+<section class="walk" aria-label="Walk inside">
+<div class="stage"><canvas aria-hidden="true"></canvas>
+<div class="cap" data-in="0" data-out="0.15"><h1>Check in at dusk</h1><p>Scroll past the front desk and up to your room.</p><div class="cue"><svg width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 1v19M1.5 12.5 9 20l7.5-7.5"/></svg>Scroll to walk in</div></div>
+<div class="cap" data-in="0.34" data-out="0.58"><h2>Last door on the corridor</h2><p>Green doors, brass numbers, thick carpet at the end.</p></div>
+<div class="cap" data-in="0.86" data-out="1"><h2>Your room, your skyline</h2><p>The curtains are open. Stay as long as you like.</p><a class="btn" href="#more">See your stay</a></div>
+</div>
+</section>
+<div id="more">
+<section class="sec alt"><div class="split"><div><h2>Build your stay</h2><div class="stack"><fieldset class="opts"><legend>Room</legend><label class="opt"><input type="radio" name="room" value="190"><span>Courtyard</span></label><label class="opt"><input type="radio" name="room" value="260"><span>City view</span></label><label class="opt"><input type="radio" name="room" value="420" checked><span>Corner suite</span></label></fieldset><div><label for="n" class="row">Nights <output id="nOut" class="num"></output></label><input id="n" type="range" min="1" max="7" value="2"></div></div></div><div aria-live="polite"><p class="total num" id="total"></p><p class="lead" id="line"></p><p class="fine">Sample rates, before tax. Replace them with yours.</p></div></div></section>
+</div>
+<section class="sec" id="book"><div class="split"><div><h2>Request these dates</h2><p class="lead">We will check the room and reply with the final rate.</p></div>
+<form class="form" data-lead><label>Your name<input name="name" autocomplete="name" required></label><label>Email or phone<input name="contact" autocomplete="email" required></label><label>Arriving<input type="date" name="arrive" required></label><label>Leaving<input type="date" name="leave" required></label><button class="btn wide">Send request</button><p class="wide" role="status"></p></form></div></section>
+</main>
+<footer class="foot"><span>Hotel Marlowe</span><span>[Street address]</span><span>[Phone number]</span><span>[Opening hours]</span><span class="demo">Design demo. This business is fictional and the film is AI-generated.</span></footer>
+<script>window.WALK={"focus":0.7,"time":[0,0.0623,0.111,0.1503,0.1845,0.2159,0.2445,0.2711,0.2966,0.322,0.3486,0.3768,0.4078,0.444,0.4787,0.5085,0.5367,0.5637,0.5905,0.6215,0.6599,0.7076,0.7666,0.8736,1],"formAction":""}</script>
+<script src="walk.js"></script>
+<script>{const N={190:'the courtyard room',260:'the city view room',420:'the corner suite'};let r=420;const show=()=>{const k=+n.value;nOut.textContent=k;total.textContent=money(r*k);line.textContent=(k===1?'One night':k+' nights')+' in '+N[r]+', at '+money(r)+' a night.'};pick('room',v=>{r=+v;show()});n.addEventListener('input',show);}</script>
+</body>
+</html>
